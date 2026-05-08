@@ -6,6 +6,7 @@ from pathlib import Path
 from sklearn.base import defaultdict
 from libs.tracking import DeepSORTTracker
 from people_detection import PeopleDetectionService
+from training.BASE_DIR import BASE_DIR
 
 import uuid
 
@@ -28,11 +29,11 @@ class SaveCropped:
         os.makedirs(self.output_dir, exist_ok=True)
 
     def save_clip(self, track_id, frames, fps):
-        os.makedirs(f"{self.output_dir}/{Path(self.source).name}", exist_ok=True)
-        out_path = f"{self.output_dir}/{Path(self.source).name}/person_{track_id}_{str(uuid.uuid4())[:4]}.mp4"
+        os.makedirs((BASE_DIR / self.output_dir / Path(self.source).name), exist_ok=True)
+        out_path = BASE_DIR / self.output_dir / Path(self.source).name / f"person_{track_id}_{str(uuid.uuid4())[:4]}.mp4"
 
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-        out = cv2.VideoWriter(out_path, fourcc, fps, (224, 224))
+        out = cv2.VideoWriter(str(out_path), fourcc, fps, (224, 224))
 
         for f in frames:
             out.write(f)
