@@ -1,0 +1,13 @@
+downloads
+__pycache__/
+*.mp4
+*.onnx
+*.pth
+*.pt
+*.csv
+
+*.png
+*.json
+*.diff
+*.jpg
+*.zip
