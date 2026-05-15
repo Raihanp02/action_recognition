@@ -1,6 +1,6 @@
-from crop_video_script import SaveCropped
+from training.data_preprocess.action_frame.crop_video_script import SaveCropped
 from tracking import DeepSort, SortTrackerWrapper
-from people_detection import PeopleDetectionService
+from training.data_preprocess.action_frame.people_detection import PeopleDetectionService
 
 def main():
     video_source = r"C:\Users\AQI\learning\slowfast\downloads\Tesco Stores Security Look On Hapless As Thieves Help Themselves. #uk #thieves #shoplifting.mp4"  # Replace with your video source

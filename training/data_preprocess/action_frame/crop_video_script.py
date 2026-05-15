@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from sklearn.base import defaultdict
 from libs.tracking import DeepSORTTracker
-from people_detection import PeopleDetectionService
+from training.data_preprocess.action_frame.people_detection import PeopleDetectionService
 from training.BASE_DIR import BASE_DIR
 
 import uuid
